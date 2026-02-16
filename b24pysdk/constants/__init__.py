@@ -7,6 +7,8 @@ __all__ = [
     "DEFAULT_INITIAL_RETRY_DELAY",
     "DEFAULT_MAX_RETRIES",
     "DEFAULT_RETRY_DELAY_INCREMENT",
+    "DEFAULT_CONNECTION_TIMEOUT",
+    "DEFAULT_READ_TIMEOUT",
     "DEFAULT_TIMEOUT",
     "B24AppStatus",
     "B24BoolLit",
@@ -23,7 +25,13 @@ DEFAULT_MAX_RETRIES: typing.Final[int] = 3
 DEFAULT_RETRY_DELAY_INCREMENT: typing.Final[_types.Number] = 0
 """"""
 
-DEFAULT_TIMEOUT: typing.Final[_types.DefaultTimeout] = 10
+DEFAULT_CONNECTION_TIMEOUT: typing.Final[_types.Number] = 3.05
+""""""
+
+DEFAULT_READ_TIMEOUT: typing.Final[_types.Number] = 10
+""""""
+
+DEFAULT_TIMEOUT: typing.Final[_types.DefaultTimeout] = (DEFAULT_CONNECTION_TIMEOUT, DEFAULT_READ_TIMEOUT)
 """"""
 
 

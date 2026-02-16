@@ -159,8 +159,32 @@ class Config:
     @default_timeout.setter
     def default_timeout(self, value: DefaultTimeout):
         """"""
-        if not (isinstance(value, (int, float)) and value > 0):
-            raise ValueError("Default_timeout must be a positive number or a tuple of two positive numbers (connect_timeout, read_timeout)")
+        if isinstance(value, (int, float)):
+            if value <= 0:
+                raise ValueError(
+                    "Default_timeout must be a positive number or a tuple of two positive numbers "
+                    "(connect_timeout, read_timeout)",
+                )
+        elif isinstance(value, tuple):
+            if len(value) != 2:
+                raise ValueError(
+                    "Default_timeout tuple must contain exactly two values: "
+                    "(connect_timeout, read_timeout)",
+                )
+
+            connect_timeout, read_timeout = value
+
+            if not all(isinstance(timeout, (int, float)) and timeout > 0 for timeout in (connect_timeout, read_timeout)):
+                raise ValueError(
+                    "Default_timeout must be a positive number or a tuple of two positive numbers "
+                    "(connect_timeout, read_timeout)",
+                )
+        else:
+            raise ValueError(
+                "Default_timeout must be a positive number or a tuple of two positive numbers "
+                "(connect_timeout, read_timeout)",
+            )
+
         self._config.default_timeout = value
 
     @property
