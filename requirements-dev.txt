@@ -1,0 +1,11 @@
+environs
+fastapi
+pre-commit
+pytest
+pytest-cov
+pytest-dependency
+pytest-mock
+python-multipart
+ruff==0.12.1
+uvicorn
+fastapi[standard]
